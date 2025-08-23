@@ -1,1 +1,0 @@
-# patelnwd.github.io
