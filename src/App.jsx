@@ -9,12 +9,6 @@ const navItems = [
     { href: '#contact', label: 'Contact' },
 ];
 
-const heroStats = [
-    { value: '10+', label: 'Years building products' },
-    { value: '70%', label: 'Reporting efficiency gains' },
-    { value: '90%', label: 'Manual effort reduced' },
-];
-
 const focusAreas = [
     {
         icon: 'fas fa-layer-group',
@@ -66,12 +60,33 @@ const skillGroups = [
     },
 ];
 
+function jobMonth(year, month) {
+    return new Date(year, month - 1);
+}
+
+function monthsBetween(start, end) {
+    return (end.getFullYear() - start.getFullYear()) * 12 + end.getMonth() - start.getMonth();
+}
+
+function formatTenure(months) {
+    if (months < 1) return 'Less than a month';
+
+    const years = Math.floor(months / 12);
+    const remainder = months % 12;
+    return [
+        years && `${years} year${years === 1 ? '' : 's'}`,
+        remainder && `${remainder} month${remainder === 1 ? '' : 's'}`,
+    ]
+        .filter(Boolean)
+        .join(' ');
+}
+
+const periodDate = new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric' });
 const experience = [
     {
         role: 'Solution Architect',
         company: 'Biosimilar Sciences India LLP',
-        period: 'Nov 2025 - Present',
-        tenure: '7+ months',
+        start: jobMonth(2025, 11),
         summary:
             'Architecting enterprise full-stack applications and AI-powered microservices across React, Node.js, FastAPI, RAG, and AWS.',
         bullets: [
@@ -86,8 +101,8 @@ const experience = [
     {
         role: 'Team Architect',
         company: 'Merck Life Science Pvt. Ltd.',
-        period: 'Apr 2024 - Nov 2025',
-        tenure: '1 year 8 months',
+        start: jobMonth(2024, 4),
+        end: jobMonth(2025, 11),
         summary:
             'Led technical standards, solution design, delivery planning, and release practices for React and Node.js enterprise teams.',
         bullets: [
@@ -100,8 +115,8 @@ const experience = [
     {
         role: 'Lead Software Developer',
         company: 'Merck Life Science Pvt. Ltd.',
-        period: 'Apr 2020 - Mar 2024',
-        tenure: '4 years',
+        start: jobMonth(2020, 4),
+        end: jobMonth(2024, 3),
         summary:
             'Led analytics platform delivery, microservices, React dashboards, real-time reporting, and an 8-member engineering team.',
         bullets: [
@@ -115,8 +130,8 @@ const experience = [
     {
         role: 'Software Developer',
         company: 'Merck Life Science Pvt. Ltd.',
-        period: 'Jun 2019 - Mar 2020',
-        tenure: '10 months',
+        start: jobMonth(2019, 6),
+        end: jobMonth(2020, 3),
         summary:
             'Built scalable backend APIs, database optimizations, background jobs, and React analytical applications.',
         bullets: [
@@ -130,8 +145,8 @@ const experience = [
     {
         role: 'Software Engineer',
         company: 'Simplyfeye Softwares Pvt. Ltd.',
-        period: 'Jan 2017 - May 2019',
-        tenure: '2 years 5 months',
+        start: jobMonth(2017, 1),
+        end: jobMonth(2019, 5),
         summary:
             'Built pharma and bio-pharma analytics platforms, ETL pipelines, reporting services, and deployment improvements.',
         bullets: [
@@ -144,8 +159,8 @@ const experience = [
     {
         role: 'Software Engineer',
         company: 'OMitra Journey Solutions Pvt. Ltd.',
-        period: 'Jul 2015 - Dec 2016',
-        tenure: '1 year 6 months',
+        start: jobMonth(2015, 7),
+        end: jobMonth(2016, 12),
         summary:
             'Delivered AWS deployment, third-party integrations, payment/ad integrations, and product features for a rail travel platform.',
         bullets: [
@@ -205,6 +220,32 @@ const projects = [
         href: 'https://www.facebook.com/omitra123/',
     },
     {
+        title: 'EasyShot',
+        eyebrow: 'Screenshot capture and editing',
+        category: 'Extensions & Add-ons',
+        scope: 'Open source',
+        image: '/easyshot.webp',
+        description:
+            'Capture an entire page, a scrolling panel, or a selection. Crop the screenshot and save it locally as an image or PDF.',
+        impact: 'Save multiple tabs as one PDF or a ZIP of images.',
+        tags: ['JavaScript', 'Manifest V3', 'Chrome', 'Firefox', 'Edge'],
+        href: 'https://github.com/patelnwd/easyshot',
+        linkLabel: 'View on GitHub',
+    },
+    {
+        title: 'Super Tatkal',
+        eyebrow: 'Rail trip planning',
+        category: 'Extensions & Add-ons',
+        scope: 'Product',
+        image: '/super-tatkal.webp',
+        description:
+            'Prepare journey and passenger details before Tatkal booking opens. This independent browser extension is unaffiliated with IRCTC.',
+        impact: 'Reuse saved trips to reduce typing on booking forms.',
+        tags: ['JavaScript', 'Manifest V3', 'Chrome', 'Firefox'],
+        href: '/super-tatkal.webp',
+        linkLabel: 'View full screenshot',
+    },
+    {
         title: 'Global Calculator',
         eyebrow: 'Calculator platform',
         category: 'Finance',
@@ -232,12 +273,31 @@ const projects = [
 ];
 
 const projectFilters = {
-    category: ['All', 'Analytics', 'Finance', 'Travel', 'Expense'],
-    stack: ['All', 'React', 'Node.js', 'Next.js', 'TypeScript', 'AWS', 'CI/CD', 'Tailwind CSS'],
+    category: ['All', 'Analytics', 'Finance', 'Travel', 'Expense', 'Extensions & Add-ons'],
+    stack: [
+        'All',
+        'React',
+        'Node.js',
+        'Next.js',
+        'TypeScript',
+        'JavaScript',
+        'AWS',
+        'CI/CD',
+        'Tailwind CSS',
+    ],
     scope: ['All', 'Enterprise', 'Product', 'Open source'],
 };
 
 function App() {
+    const today = new Date();
+    const careerStart = experience[experience.length - 1].start;
+    const yearsExperience = Math.floor(monthsBetween(careerStart, today) / 12);
+    const heroStats = [
+        { value: `${yearsExperience}+`, label: 'Years building products' },
+        { value: '70%', label: 'Reporting efficiency gains' },
+        { value: '90%', label: 'Manual effort reduced' },
+    ];
+
     const [theme, setTheme] = useState(() => {
         if (typeof window === 'undefined') {
             return 'dark';
@@ -527,17 +587,26 @@ function App() {
                     <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
                         <SectionHeading
                             eyebrow="Experience"
-                            title="10+ years of full-stack, cloud, and AI engineering experience."
+                            title={`${yearsExperience}+ years of full-stack, cloud, and AI engineering experience.`}
                             text="Each role shows the tenure and a one-line overview up front. Expand the panel to see the resume bullet details."
                         />
 
                         <div className="mt-8 inline-flex rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-bold text-emerald-800 dark:border-emerald-900 dark:bg-emerald-950/50 dark:text-emerald-300">
-                            Overall experience: 10+ years from July 2015 to present
+                            Overall experience: {yearsExperience}+ years from{' '}
+                            {careerStart.toLocaleDateString('en-US', {
+                                month: 'long',
+                                year: 'numeric',
+                            })}{' '}
+                            to present
                         </div>
 
                         <div className="mt-8 grid gap-4">
                             {experience.map((item) => (
-                                <ExperiencePanel key={`${item.role}-${item.period}`} item={item} />
+                                <ExperiencePanel
+                                    key={item.start.getTime()}
+                                    item={item}
+                                    today={today}
+                                />
                             ))}
                         </div>
                     </div>
@@ -720,12 +789,20 @@ function SkillCard({ group }) {
     );
 }
 
-function ExperiencePanel({ item }) {
+function ExperiencePanel({ item, today }) {
+    // Completed roles include the final month. The current month is still in progress.
+    const months = item.end
+        ? monthsBetween(item.start, item.end) + 1
+        : monthsBetween(item.start, today);
+
     return (
         <article className="timeline-row">
             <div className="timeline-meta">
-                <span className="timeline-period">{item.period}</span>
-                <span className="timeline-tenure">{item.tenure}</span>
+                <span className="timeline-period">
+                    {periodDate.format(item.start)} -{' '}
+                    {item.end ? periodDate.format(item.end) : 'Present'}
+                </span>
+                <span className="timeline-tenure">{formatTenure(months)}</span>
             </div>
             <div>
                 <h3>{item.role}</h3>
@@ -770,7 +847,7 @@ function ProjectFilterGroup({ label, name, options, activeValue, onChange }) {
 
 function ProjectCard({ project }) {
     return (
-        <article className="project-card">
+        <article className="project-card flex flex-col">
             <div className="project-media">
                 {project.image ? (
                     <img src={project.image} alt={project.title} />
@@ -781,7 +858,7 @@ function ProjectCard({ project }) {
                     </div>
                 )}
             </div>
-            <div className="p-5">
+            <div className="flex grow flex-col p-5">
                 <p className="text-xs font-bold uppercase text-cyan-700 dark:text-cyan-300">
                     {project.eyebrow}
                 </p>
@@ -812,7 +889,7 @@ function ProjectCard({ project }) {
                         target="_blank"
                         rel="noopener noreferrer"
                     >
-                        View project
+                        {project.linkLabel ?? 'View project'}
                         <i className="fas fa-arrow-up-right-from-square text-xs" />
                     </a>
                     {project.sourceHref && (

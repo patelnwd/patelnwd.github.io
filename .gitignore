@@ -31,3 +31,4 @@ Thumbs.db
 # Local editor files
 *.swp
 *.swo
+.opencode
