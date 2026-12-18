@@ -23,11 +23,39 @@ describe('Portfolio app', () => {
         expect(
             screen.getByRole('heading', { name: /building reliable software/i }),
         ).toBeInTheDocument();
-        expect(screen.getByText(/10\+ years from july 2015 to present/i)).toBeInTheDocument();
         expect(screen.getByRole('link', { name: /download resume/i })).toHaveAttribute(
             'href',
             '/Resume___Mukesh_JUNE_2026.pdf',
         );
+    });
+
+    describe('experience dates', () => {
+        afterEach(() => vi.useRealTimers());
+
+        it.each([
+            [new Date(2026, 5, 30), '7 months', '10+'],
+            [new Date(2026, 6, 1), '8 months', '11+'],
+            [new Date(2026, 10, 1), '1 year', '11+'],
+            [new Date(2026, 11, 18), '1 year 1 month', '11+'],
+            [new Date(2027, 0, 1), '1 year 2 months', '11+'],
+        ])('calculates current and overall experience on %s', (date, tenure, years) => {
+            vi.useFakeTimers({ toFake: ['Date'] });
+            vi.setSystemTime(date);
+            renderApp();
+
+            const current = requiredElement(
+                screen.getByText('Nov 2025 - Present').closest('article'),
+            );
+            expect(within(current).getByText(tenure)).toBeInTheDocument();
+            const previous = requiredElement(
+                screen.getByText('Apr 2024 - Nov 2025').closest('article'),
+            );
+            expect(within(previous).getByText('1 year 8 months')).toBeInTheDocument();
+            expect(screen.getByText(years)).toBeInTheDocument();
+            expect(
+                screen.getByText(`Overall experience: ${years} years from July 2015 to present`),
+            ).toBeInTheDocument();
+        });
     });
 
     it('filters projects by category and resets filters', async () => {
