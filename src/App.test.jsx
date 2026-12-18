@@ -34,7 +34,7 @@ describe('Portfolio app', () => {
         const user = userEvent.setup();
         renderApp();
 
-        expect(screen.getByText(/showing 5 projects/i)).toBeInTheDocument();
+        expect(screen.getByText(/showing 7 projects/i)).toBeInTheDocument();
 
         const categoryGroup = requiredElement(
             screen.getByText('Category').closest('.project-filter-group'),
@@ -49,7 +49,37 @@ describe('Portfolio app', () => {
         ).not.toBeInTheDocument();
 
         await user.click(screen.getByRole('button', { name: /reset filters/i }));
-        expect(screen.getByText(/showing 5 projects/i)).toBeInTheDocument();
+        expect(screen.getByText(/showing 7 projects/i)).toBeInTheDocument();
+    });
+
+    it('shows both browser extensions and their project links under Extensions & Add-ons', async () => {
+        const user = userEvent.setup();
+        renderApp();
+
+        await user.click(screen.getByRole('button', { name: 'Extensions & Add-ons' }));
+        expect(screen.getByText(/showing 2 projects/i)).toBeInTheDocument();
+
+        const easyShot = within(
+            requiredElement(screen.getByRole('heading', { name: 'EasyShot' }).closest('article')),
+        );
+        const superTatkal = within(
+            requiredElement(
+                screen.getByRole('heading', { name: 'Super Tatkal' }).closest('article'),
+            ),
+        );
+        expect(easyShot.getByRole('link', { name: 'View on GitHub' })).toHaveAttribute(
+            'href',
+            'https://github.com/patelnwd/easyshot',
+        );
+        expect(superTatkal.getByRole('link', { name: 'View full screenshot' })).toHaveAttribute(
+            'href',
+            superTatkal.getByRole('img').getAttribute('src'),
+        );
+
+        await user.click(screen.getByRole('button', { name: 'JavaScript' }));
+        await user.click(screen.getByRole('button', { name: 'Open source' }));
+        expect(screen.getByRole('heading', { name: 'EasyShot' })).toBeInTheDocument();
+        expect(screen.queryByRole('heading', { name: 'Super Tatkal' })).not.toBeInTheDocument();
     });
 
     it('filters projects by stack', async () => {

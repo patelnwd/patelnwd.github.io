@@ -205,6 +205,32 @@ const projects = [
         href: 'https://www.facebook.com/omitra123/',
     },
     {
+        title: 'EasyShot',
+        eyebrow: 'Screenshot capture and editing',
+        category: 'Extensions & Add-ons',
+        scope: 'Open source',
+        image: '/easyshot.webp',
+        description:
+            'Capture an entire page, a scrolling panel, or a selection. Crop the screenshot and save it locally as an image or PDF.',
+        impact: 'Save multiple tabs as one PDF or a ZIP of images.',
+        tags: ['JavaScript', 'Manifest V3', 'Chrome', 'Firefox', 'Edge'],
+        href: 'https://github.com/patelnwd/easyshot',
+        linkLabel: 'View on GitHub',
+    },
+    {
+        title: 'Super Tatkal',
+        eyebrow: 'Rail trip planning',
+        category: 'Extensions & Add-ons',
+        scope: 'Product',
+        image: '/super-tatkal.webp',
+        description:
+            'Prepare journey and passenger details before Tatkal booking opens. This independent browser extension is unaffiliated with IRCTC.',
+        impact: 'Reuse saved trips to reduce typing on booking forms.',
+        tags: ['JavaScript', 'Manifest V3', 'Chrome', 'Firefox'],
+        href: '/super-tatkal.webp',
+        linkLabel: 'View full screenshot',
+    },
+    {
         title: 'Global Calculator',
         eyebrow: 'Calculator platform',
         category: 'Finance',
@@ -232,8 +258,18 @@ const projects = [
 ];
 
 const projectFilters = {
-    category: ['All', 'Analytics', 'Finance', 'Travel', 'Expense'],
-    stack: ['All', 'React', 'Node.js', 'Next.js', 'TypeScript', 'AWS', 'CI/CD', 'Tailwind CSS'],
+    category: ['All', 'Analytics', 'Finance', 'Travel', 'Expense', 'Extensions & Add-ons'],
+    stack: [
+        'All',
+        'React',
+        'Node.js',
+        'Next.js',
+        'TypeScript',
+        'JavaScript',
+        'AWS',
+        'CI/CD',
+        'Tailwind CSS',
+    ],
     scope: ['All', 'Enterprise', 'Product', 'Open source'],
 };
 
@@ -770,7 +806,7 @@ function ProjectFilterGroup({ label, name, options, activeValue, onChange }) {
 
 function ProjectCard({ project }) {
     return (
-        <article className="project-card">
+        <article className="project-card flex flex-col">
             <div className="project-media">
                 {project.image ? (
                     <img src={project.image} alt={project.title} />
@@ -781,7 +817,7 @@ function ProjectCard({ project }) {
                     </div>
                 )}
             </div>
-            <div className="p-5">
+            <div className="flex grow flex-col p-5">
                 <p className="text-xs font-bold uppercase text-cyan-700 dark:text-cyan-300">
                     {project.eyebrow}
                 </p>
@@ -812,7 +848,7 @@ function ProjectCard({ project }) {
                         target="_blank"
                         rel="noopener noreferrer"
                     >
-                        View project
+                        {project.linkLabel ?? 'View project'}
                         <i className="fas fa-arrow-up-right-from-square text-xs" />
                     </a>
                     {project.sourceHref && (
